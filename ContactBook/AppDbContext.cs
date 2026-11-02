@@ -18,7 +18,8 @@ namespace ContactBook
         }
 
         public DbSet<Contact> Contacts => Set<Contact>();
-        public DbSet<ContactNote> ContactNotes => Set<ContactNote>();
+        public DbSet<Note> ContactNotes => Set<Note>();
+        public DbSet<Tag> Tags => Set<Tag>();
         public DbSet<ContactTag> ContactTags => Set<ContactTag>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -34,6 +35,29 @@ namespace ContactBook
                 .IsRequired();
 
                 entity.HasIndex(c => c.Email).IsUnique();
+
+
+            });
+
+            modelBuilder.Entity<ContactTag>(entity =>
+            {
+                entity.HasOne(ct => ct.Contact)
+                    .WithMany(c => c.ContactTag)
+                    .HasForeignKey(ct => ct.ContactId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(ct => ct.Tag)
+                    .WithMany(t => t.ContactTags)
+                    .HasForeignKey(ct => ct.TagId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Tag>(entity =>
+            {
+                entity.Property(t => t.TagName)
+                .HasMaxLength(50)
+                .IsRequired();
+                entity.HasIndex(t => t.TagName).IsUnique();
             });
         }
     } 
