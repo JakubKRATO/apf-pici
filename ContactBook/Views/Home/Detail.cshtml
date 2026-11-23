@@ -1,5 +1,35 @@
-﻿@model Contact
+﻿@model ContactBook.Entities.Contact
 
 <h1>@Model.FirstName</h1>
 <a href="/Home/Edit/@Model.Id">Edit</a>
 <a href="/Home/Delete/@Model.Id">Delete</a>
+<br />
+<h3>Notes</h3>
+@foreach (var note in Model.ContactNote)
+{
+    <div style="display: flex; background-color: burlywood; padding: 5px; border-radius: 5px;">
+        <p>@note.Name</p>
+        <br /><br /><br />
+
+        <form asp-controller="Home" asp-action="EditNote" method="post">
+            <input type="hidden" name="noteId" value="@note.Id" />
+            <input type="hidden" name="contactId" value="@Model.Id" />
+
+            <input type="text" name="value" value="@note.Name" required />
+            <button type="submit">Uloz</button>
+        </form>
+
+        <form asp-controller="Home" asp-action="DeleteNote" method="post">
+            <input type="hidden" name="noteId" value="@note.Id" />
+            <input type="hidden" name="contactId" value="@Model.Id" />
+
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    <br />
+}
+<form action="/Home/AddNote" method="post">
+    <input type="hidden" name="contactId" value="@Model.Id" />
+    <input type="text" name="note" placeholder="Add a note..." />
+    <button type="submit">Add Note</button>
+</form>

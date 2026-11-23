@@ -53,16 +53,36 @@ namespace ContactBook.Migrations
                     b.ToTable("Contacts");
                 });
 
-            modelBuilder.Entity("ContactBook.Entities.ContactNote", b =>
+            modelBuilder.Entity("ContactBook.Entities.ContactTag", b =>
+                {
+                    b.Property<int>("ContactId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TagId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("TagId1")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ContactId", "TagId");
+
+                    b.HasIndex("TagId");
+
+                    b.HasIndex("TagId1");
+
+                    b.ToTable("ContactTags");
+                });
+
+            modelBuilder.Entity("ContactBook.Entities.Note", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("ContactId")
+                    b.Property<int>("ContactId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Note")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -73,38 +93,57 @@ namespace ContactBook.Migrations
                     b.ToTable("ContactNotes");
                 });
 
-            modelBuilder.Entity("ContactBook.Entities.ContactTag", b =>
+            modelBuilder.Entity("ContactBook.Entities.Tag", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("ContactId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("TagName")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ContactId");
+                    b.HasIndex("TagName")
+                        .IsUnique();
 
-                    b.ToTable("ContactTags");
-                });
-
-            modelBuilder.Entity("ContactBook.Entities.ContactNote", b =>
-                {
-                    b.HasOne("ContactBook.Entities.Contact", null)
-                        .WithMany("ContactNote")
-                        .HasForeignKey("ContactId");
+                    b.ToTable("Tags");
                 });
 
             modelBuilder.Entity("ContactBook.Entities.ContactTag", b =>
                 {
-                    b.HasOne("ContactBook.Entities.Contact", null)
+                    b.HasOne("ContactBook.Entities.Contact", "Contact")
                         .WithMany("ContactTag")
-                        .HasForeignKey("ContactId");
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ContactBook.Entities.Tag", "Tag")
+                        .WithMany("ContactTags")
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ContactBook.Entities.Tag", null)
+                        .WithMany("ContactTag")
+                        .HasForeignKey("TagId1");
+
+                    b.Navigation("Contact");
+
+                    b.Navigation("Tag");
+                });
+
+            modelBuilder.Entity("ContactBook.Entities.Note", b =>
+                {
+                    b.HasOne("ContactBook.Entities.Contact", "Contact")
+                        .WithMany("ContactNote")
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Contact");
                 });
 
             modelBuilder.Entity("ContactBook.Entities.Contact", b =>
@@ -112,6 +151,13 @@ namespace ContactBook.Migrations
                     b.Navigation("ContactNote");
 
                     b.Navigation("ContactTag");
+                });
+
+            modelBuilder.Entity("ContactBook.Entities.Tag", b =>
+                {
+                    b.Navigation("ContactTag");
+
+                    b.Navigation("ContactTags");
                 });
 #pragma warning restore 612, 618
         }

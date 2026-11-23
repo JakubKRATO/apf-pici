@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using ContactBook.Entities;
 using ContactBook.Models;
 using ContactBook.Interface;
 using Microsoft.AspNetCore.Mvc;
@@ -57,15 +58,15 @@ namespace ContactBook.Controllers
              _contactService.Update(contact);
              return RedirectToAction("Index");
         }
-
-        
         public IActionResult Detail(int id)
         {
             var contact = _contactService.GetById(id);
-            if (contact == null)
+
+            if (contact.Id == 0)
             {
-                return View("Index");
+                return NotFound();
             }
+
             return View(contact);
         }
 
@@ -75,5 +76,26 @@ namespace ContactBook.Controllers
             return RedirectToAction("Index");
         }
 
+
+        [HttpPost]
+        public IActionResult AddNote(int contactId, string note)
+        {
+            _contactService.AddNote(contactId, note);
+            return RedirectToAction("Detail", new { id = contactId });
+        }
+        [HttpPost]
+        public IActionResult DeleteNote(int noteId, int contactId)
+        {
+            _contactService.DeleteNote(noteId);
+
+            return RedirectToAction("Detail", new { id = contactId });
+        }
+        [HttpPost]
+        public IActionResult EditNote(int noteId, int contactId, string value)
+        {
+            _contactService.EditNote(noteId, value);
+
+            return RedirectToAction("Detail", new { id = contactId });
+        }
     }
 }

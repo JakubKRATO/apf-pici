@@ -1,5 +1,4 @@
-﻿using ContactBook.Models;
-
+﻿using ContactBook.Entities;
 namespace ContactBook.Interface
 {
     public interface IContactService
@@ -9,5 +8,9 @@ namespace ContactBook.Interface
         Contact Add(Contact contact);
         Contact Update(Contact contact);
         bool Delete(int id);
+
+        void AddNote(int contactId, string note);
+        bool DeleteNote(int noteId);
+        bool EditNote(int noteId, string value);
     }
 }
