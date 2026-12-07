@@ -69,50 +69,7 @@ namespace ContactBook.Service
             return _contactRepository.Update(entity);
         }
 
-        public void AddNote(int contactId, string value)
-        {
-            var contact = _contactRepository.GetById(contactId);
-
-            if (contact == null)
-                return;
-
-            var newNote = new Note
-            {
-                Name = value,
-                ContactId = contactId
-            };
-
-            _context.ContactNotes.Add(newNote);
-            _context.SaveChanges();
-        }
-        public bool DeleteNote(int noteId)
-        {
-            var note = _context.ContactNotes.FirstOrDefault(n => n.Id == noteId);
-
-            if (note == null)
-            {
-                return false;
-            }
-
-            _context.ContactNotes.Remove(note);
-            _context.SaveChanges();
-
-            return true;
-        }
-        public bool EditNote(int noteId, string value)
-        {
-            var note = _context.ContactNotes.FirstOrDefault(n => n.Id == noteId);
-
-            if (note == null)
-            {
-                return false;
-            }
-
-            note.Name = value;
-            _context.SaveChanges();
-
-            return true;
-        }
+        
         public List<Note> GetAllTags()
         {
             var tags = _context.ContactNotes.ToList();
