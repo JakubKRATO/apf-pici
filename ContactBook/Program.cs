@@ -1,5 +1,7 @@
 using ContactBook;
-using ContactBook.Interface;
+using ContactBook.Interface.Repositories;
+using ContactBook.Interface.Service;
+using ContactBook.Repositories;
 using ContactBook.Service;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,7 @@ builder.Services.AddSqlite<AppDbContext>(connectionString);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IContactService, ContactService>();
+builder.Services.AddScoped<IContactRepo, ContactRepo>();
 builder.Services.AddDbContext<AppDbContext>();
 
 var app = builder.Build();

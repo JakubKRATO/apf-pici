@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using ContactBook.Entities;
 using ContactBook.Models;
-using ContactBook.Interface;
 using Microsoft.AspNetCore.Mvc;
+using ContactBook.Interface.Service;
 
 namespace ContactBook.Controllers
 {
@@ -22,7 +22,11 @@ namespace ContactBook.Controllers
             var contacts = _contactService.GetAll();
             return View(contacts);
         }
-
+        public IActionResult Tags()
+        {
+            var tags = _contactService.GetAllTags();
+            return View(tags);
+        }
         public IActionResult Privacy()
         {
             return View();

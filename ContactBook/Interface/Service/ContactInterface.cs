@@ -1,5 +1,5 @@
 ﻿using ContactBook.Entities;
-namespace ContactBook.Interface
+namespace ContactBook.Interface.Service
 {
     public interface IContactService
     {
@@ -12,5 +12,6 @@ namespace ContactBook.Interface
         void AddNote(int contactId, string note);
         bool DeleteNote(int noteId);
         bool EditNote(int noteId, string value);
+        List<Note> GetAllTags();
     }
 }

@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Notey";
+}
+@model List<ContactBook.Entities.Note>
+
+
+<div class="text-center">
+    @foreach (var contact in Model)
+    {
+        <div class="card">
+            <p>@contact.Name</p>
+            <p>id: @contact.ContactId</p>
+        </div>
+    }
+</div>
